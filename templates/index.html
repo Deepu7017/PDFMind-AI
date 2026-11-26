@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMind AI — Your PDF, Your AI Tutor · Groq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><span>studymind<span class="brand-ai">.ai</span></span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="chat"><span>◫</span> Overview & Chat</button>
+      <button class="nav-item" data-view="notes"><span>✧</span> AI Study Notes</button>
+      <button class="nav-item" data-view="quiz"><span>▤</span> Practice Quiz</button>
+    </nav>
+    <div class="side-divider"></div>
+    <div class="workspace-label">YOUR LIBRARY</div>
+    <div class="library-empty" id="libraryEmpty"><div class="library-icon">▧</div><span>No document yet</span><small>Upload a PDF to get started</small></div>
+    <div class="doc-mini hidden" id="docMini"><div class="pdf-icon">PDF</div><div class="doc-mini-text"><b id="miniName">Document.pdf</b><small id="miniMeta">0 pages</small></div><button id="deleteDoc" class="icon-btn" title="Delete document">×</button></div>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card"><div class="spark">✦</div><b>Your personal study space</b><p>Turn long documents into clear answers and smarter revision.</p></div>
+      <div class="profile"><div class="avatar">S</div><div><b>Student workspace</b><small>Groq-powered workspace</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div>
+      <div class="top-actions"><span class="status-pill"><span class="pulse"></span><span id="aiStatus">Checking Groq...</span></span><button class="theme-btn" id="themeBtn" title="Toggle theme">☼</button></div>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR AI-POWERED STUDY COMPANION</div>
+      <h1>Learn faster.<br><span>Understand deeper.</span></h1>
+      <p class="welcome-copy">Drop in your study material. Ask anything. Get clarity in seconds.</p>
+      <div class="upload-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+        <div class="upload-symbol"><span>↑</span></div>
+        <div class="upload-title">Drop your PDF here</div>
+        <div class="upload-sub">or <button class="text-button" id="browseBtn">browse files</button> from your device</div>
+        <div class="upload-foot"><span>⌑ PDF only</span><span>·</span><span>Up to 20 MB</span><span>·</span><span>PDF text processed on your server</span></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature"><span class="feature-icon violet">✧</span><div><b>Ask your PDF</b><small>Get grounded answers</small></div></div>
+        <div class="feature"><span class="feature-icon blue">▤</span><div><b>Smart summaries</b><small>Revise in less time</small></div></div>
+        <div class="feature"><span class="feature-icon green">⌁</span><div><b>Practice quizzes</b><small>Test your knowledge</small></div></div>
+      </div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+      <div class="workspace-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DOCUMENT WORKSPACE</div><h2 id="documentTitle">Your document</h2><p id="documentMeta">Ready to explore</p></div><button class="outline-btn" id="replaceBtn">＋ Add another PDF</button></div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-top"><span>Document pages</span><span class="stat-ico purple">▤</span></div><strong id="pageStat">—</strong><small>Extracted from PDF</small></div>
+        <div class="stat-card"><div class="stat-top"><span>Text characters</span><span class="stat-ico blue">≋</span></div><strong id="charStat">—</strong><small>Searchable content</small></div>
+        <div class="stat-card"><div class="stat-top"><span>Study tools</span><span class="stat-ico green">✧</span></div><strong>03</strong><small>Chat · Notes · Quiz</small></div>
+      </div>
+
+      <div class="tool-tabs">
+        <button class="tool-tab active" data-view="chat">✧ Ask anything</button>
+        <button class="tool-tab" data-view="notes">▤ Study notes</button>
+        <button class="tool-tab" data-view="quiz">⌁ Practice quiz</button>
+      </div>
+
+      <div class="content-panel" id="chatView">
+        <div class="panel-head"><div><h3>Chat with your PDF</h3><p>Fast Groq AI answers grounded in your uploaded document.</p></div><span class="grounded-tag">⌑ PDF GROUNDED</span></div>
+        <div class="chat-messages" id="chatMessages"><div class="assistant-message"><div class="bot-avatar">✦</div><div class="bubble"><b>Hey there! I'm your study assistant.</b><p>I've read your document. Ask me to explain a concept, find key points, or clarify a confusing paragraph.</p><div class="suggestions"><button class="suggestion">Summarize this document</button><button class="suggestion">What are the key concepts?</button><button class="suggestion">Explain the main topic simply</button></div></div></div></div>
+        <form class="chat-composer" id="chatForm"><textarea id="questionInput" rows="1" placeholder="Ask a question about your PDF..." required></textarea><button class="send-btn" type="submit" aria-label="Send question">↑</button><div class="composer-hint">Enter to send · Shift + Enter for new line</div></form>
+      </div>
+
+      <div class="content-panel hidden" id="notesView">
+        <div class="panel-head"><div><h3>AI study notes</h3><p>Turn your document into revision-ready notes.</p></div><button class="primary-btn" id="generateNotes">✧ Generate notes</button></div>
+        <div class="result-area" id="notesResult"><div class="empty-state"><div class="empty-art">✧</div><b>Your notes, made simpler.</b><p>Generate concise notes, key terms and a revision recap from your PDF.</p></div></div>
+      </div>
+
+      <div class="content-panel hidden" id="quizView">
+        <div class="panel-head"><div><h3>Knowledge check</h3><p>Challenge yourself with questions from your PDF.</p></div><div class="quiz-controls"><select id="quizCount"><option value="5">5 questions</option><option value="8">8 questions</option><option value="10">10 questions</option></select><button class="primary-btn" id="generateQuiz">⌁ Generate quiz</button></div></div>
+        <div class="result-area" id="quizResult"><div class="empty-state"><div class="empty-art">▤</div><b>Ready to test your learning?</b><p>Create a multiple-choice quiz based on your uploaded document.</p></div></div>
+      </div>
+    </section>
+    <footer class="footer"><span>STUDYMIND AI <i>·</i> BUILT FOR BETTER LEARNING</span><span>Made for curious minds <b>✦</b></span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="loading-overlay hidden" id="loading"><div class="loader"></div><b id="loadingText">Reading your PDF...</b><small>This may take a moment</small></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
